@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Práctica 13, grupo 1. Cuatro respuestas de IA, cinco datos históricos comprobados y un simulacro sobre los Reyes Católicos.">
+  <meta name="theme-color" content="#183c32">
+  <title>El laboratorio de prompts | Práctica 13</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">P13</span> <span>Laboratorio de prompts</span></a>
+      <nav aria-label="Navegación principal"><a href="#prompts">Prompts</a><a href="#resultados">Resultados</a><a href="#verificacion">Verificación</a><a href="#examen">Examen</a></nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titular">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Práctica 13 <span></span> Grupo 1</p>
+          <h1 id="titular">El laboratorio <em>de prompts</em></h1>
+          <p class="hero-intro">Cómo cambia un examen sobre los Reyes Católicos al precisar lo que le pedimos a la IA.</p>
+          <p class="subject">Historia de España · 2.º de Bachillerato</p>
+          <div class="hero-actions"><a class="action action-primary" href="#prompts">Explorar los prompts <span aria-hidden="true">↓</span></a><a class="action action-ghost" href="#examen">Hacer el examen</a></div>
+        </div>
+        <figure class="hero-art">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/La_Virgen_de_los_Reyes_Cat%C3%B3licos.jpg/500px-La_Virgen_de_los_Reyes_Cat%C3%B3licos.jpg" alt="Pintura de la Virgen con el Niño y los Reyes Católicos arrodillados a ambos lados" width="500" height="550" fetchpriority="high">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:La_Virgen_de_los_Reyes_Cat%C3%B3licos.jpg" target="_blank" rel="noopener noreferrer">La Virgen de los Reyes Católicos</a><span>Museo del Prado · 1491–1493</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="metrics wrap" aria-label="Resumen del trabajo">
+      <div><strong>4</strong><span>respuestas evaluadas</span></div>
+      <div><strong>2</strong><span>asistentes en la nube</span></div>
+      <div><strong>8</strong><span>comprobaciones con fuentes</span></div>
+    </div>
+
+    <div class="wrap layout">
+      <aside class="page-index"><nav aria-label="Índice de la práctica">
+        <strong>En esta página</strong>
+        <a href="#prompts">Diseño de los prompts</a>
+        <a href="#respuestas">Respuestas originales</a>
+        <a href="#resultados">Rúbrica comparativa</a>
+        <a href="#verificacion">Verificación histórica</a>
+        <a href="#grupo">Comprobación del grupo</a>
+        <a href="#conclusion">Conclusión y entrega</a>
+        <a href="#examen">Simulacro interactivo</a>
+      </nav></aside>
+      <div class="prose">
+        <section class="chapter" id="prompts" aria-labelledby="tit-prompts">
+          <p class="eyebrow section-label">Diseño del experimento</p>
+          <h2 id="tit-prompts">De una línea a un encargo preciso</h2>
+          <p class="lead">El grupo 1 debía preparar un examen de Historia de España que durara <strong>90 minutos</strong> y tuviera <strong>exactamente tres partes</strong>. El ensayo estructurado añadió que el bloque de desarrollo valdría más que el test y el verdadero o falso.</p>
+          <p class="note">Modelos registrados por el grupo: ChatGPT 6.2 Instantánea y Gemini 4 Hydrogen Bajo. Las conversaciones se revisaron en un PC con Windows. El equipo utilizado en el aula está por confirmar.</p>
+          <div class="accordion"><details class="disclosure prompt" open>
+  <summary><span><strong>1. Prompt débil</strong><small>Petición de una línea</small></span></summary>
+  <div class="disclosure-body"><p>La petición fijaba la materia, el nivel y el tema. ChatGPT decidió la duración, las partes y el reparto de puntos.</p><pre id="texto-debil">hazme un examen de historia de segundo de bachillerato sobre los reyes catolicos</pre>
+  <button class="copy-button interactive" type="button" data-copy="texto-debil" hidden>Copiar prompt</button></div>
+</details>
+<details class="disclosure prompt">
+  <summary><span><strong>2. Prompt estructurado con R‑T‑F</strong><small>Rol, tarea y formato</small></span></summary>
+  <div class="disclosure-body"><p>El rol fijó el nivel docente, la tarea señaló el tema y el formato definió el simulacro y el PDF. Las restricciones concretaron el máximo de 90 minutos, los tres bloques y el mayor peso del desarrollo. La respuesta asignó los 90 minutos completos.</p><pre id="texto-estructurado">Rol: profesor de segundo de bachillerato de historia, Tarea: es realizar un examen sobre los reyes católicos, Formato: Examen tipo EBAU/Selectividad. Restricciones: el examen debe durar máximo 90 minutos, debe tener tres partes(tipo test, preguntas largas y verdadero o falso) y la parte del tipo test y el verdadero o falso, debe tener menor puntuación que la parte de las preguntas largas. Me debes devolver el examen en formato pdf</pre>
+  <button class="copy-button interactive" type="button" data-copy="texto-estructurado" hidden>Copiar prompt</button></div>
+</details>
+<details class="disclosure prompt">
+  <summary><span><strong>3. Petición de meta-prompt</strong><small>Hasta ocho preguntas</small></span></summary>
+  <div class="disclosure-body"><p>ChatGPT preguntó por la asignatura, el temario, el tipo de examen, la estructura, la extensión, los materiales, el estilo y los criterios. El grupo eligió Historia de España, los Reyes Católicos y un simulacro PAU con desarrollo, test y verdadero o falso. Pidió una cara por pregunta larga, un tono formal y criterios escritos, y después indicó «Escribe el mejor prompt para conseguirlo».</p><pre id="texto-peticion">Quiero que me ayudes a hacer un examen de historia de segundo de bachillerato, antes de nada hazme como máximo 8 preguntas sobre cosas necesarias</pre>
+  <button class="copy-button interactive" type="button" data-copy="texto-peticion" hidden>Copiar prompt</button></div>
+</details>
+<details class="disclosure prompt">
+  <summary><span><strong>Prompt que propuso ChatGPT</strong><small>Respuesta al meta-prompt</small></span></summary>
+  <div class="disclosure-body"><p>El asistente lo escribió para resolver un examen. Cuando se pegó solo, pidió los enunciados.</p><pre id="texto-generado">Actúa como un profesor experto en Historia de España de 2.º de Bachillerato y corrector de la PAU, con especial dominio del reinado de los Reyes Católicos. Resuelve el examen que te proporcionaré con el objetivo de alcanzar una calificación de 10/10.
+
+1. Criterios generales obligatorios
+- Utiliza un lenguaje formal, académico, preciso y natural, adecuado a un estudiante de 2.º de Bachillerato.
+- Garantiza el máximo rigor histórico.
+- Incluye fechas, personajes, acontecimientos, instituciones y conceptos históricos relevantes.
+- Explica las causas, el desarrollo y las consecuencias de los acontecimientos.
+- Respeta el orden cronológico.
+- Emplea vocabulario histórico específico.
+- Evita las repeticiones, las generalizaciones y la información de relleno.
+- No inventes datos ni acontecimientos.
+- Responde exactamente a lo que pide cada enunciado.
+
+2. Preguntas de desarrollo
+- Extensión máxima de una cara manuscrita por pregunta, aproximadamente entre 250 y 350 palabras.
+- Redacta en párrafos cohesionados, sin esquemas ni enumeraciones innecesarias.
+- Incluye una breve introducción que contextualice históricamente el tema, un desarrollo completo y una conclusión concisa.
+- Prioriza los contenidos imprescindibles para obtener la máxima puntuación.
+- Utiliza conectores que aporten coherencia y cohesión.
+- Mantén un equilibrio entre profundidad histórica y capacidad de síntesis.
+
+3. Preguntas tipo test
+- Indica la letra y el contenido de la opción correcta.
+- Añade una breve justificación histórica.
+- Examina cuidadosamente todas las opciones antes de responder.
+
+4. Preguntas de verdadero o falso
+- Indica claramente VERDADERO o FALSO.
+- Justifica brevemente la respuesta.
+- Si la afirmación es falsa, reescríbela correctamente.
+
+5. Contenidos históricos de referencia
+Ten especialmente en cuenta, cuando sean pertinentes:
+- La unión dinástica de Castilla y Aragón.
+- La guerra de sucesión castellana.
+- La construcción de la monarquía autoritaria.
+- La organización política y administrativa.
+- La conquista de Granada.
+- La incorporación de Navarra.
+- La política de uniformidad religiosa.
+- La Inquisición y la expulsión de los judíos.
+- La política exterior y matrimonial.
+- La expansión mediterránea y atlántica.
+- El descubrimiento de América y el Tratado de Tordesillas.
+- El tránsito de la Edad Media a la Edad Moderna.
+
+6. Revisión final
+Antes de entregar las respuestas, comprueba que cumplen los siguientes criterios de evaluación:
+- Rigor y exactitud histórica.
+- Contextualización histórica.
+- Precisión cronológica.
+- Identificación de personajes y acontecimientos.
+- Explicación de causas y consecuencias.
+- Dominio del vocabulario histórico.
+- Adecuación al enunciado.
+- Capacidad de análisis y síntesis.
+- Coherencia y cohesión textual.
+- Corrección ortográfica y gramatical.
+- Cumplimiento de la extensión máxima.
+
+Si te proporciono fotografías del examen, lee detenidamente todos los enunciados, respeta su numeración y no omitas ninguna pregunta. Si alguna parte resulta ilegible, indícalo en lugar de inventar su contenido.
+Entrega las respuestas definitivas, ordenadas y redactadas con el nivel de calidad exigible para obtener un sobresaliente en la PAU.</pre>
+  <button class="copy-button interactive" type="button" data-copy="texto-generado" hidden>Copiar prompt</button></div>
+</details></div>
+          <h3 class="subheading">4. Ejecución en el segundo asistente</h3>
+          <p>Se ejecutó la versión común en ChatGPT y en Gemini. Esta versión conserva la extensión, los tipos de preguntas y los criterios del prompt generado. El requisito de 90 minutos no se repitió en el texto común, lo que ayuda a explicar que Gemini omitiera la duración.</p>
+          <details class="disclosure prompt">
+  <summary><span><strong>Versión ejecutada en los dos asistentes</strong><small>Comparación entre ChatGPT y Gemini</small></span></summary>
+  <div class="disclosure-body"><p>Para que ambos generaran el examen, se añadió la indicación inicial y se retiró el párrafo sobre fotografías. Se compararon las respuestas a esta versión común.</p><pre id="texto-comun">Genera un examen con estas caracteristicas
+
+Actúa como un profesor experto en Historia de España de 2.º de Bachillerato y corrector de la PAU, con especial dominio del reinado de los Reyes Católicos. Resuelve el examen que te proporcionaré con el objetivo de alcanzar una calificación de 10/10.
+
+1. Criterios generales obligatorios
+- Utiliza un lenguaje formal, académico, preciso y natural, adecuado a un estudiante de 2.º de Bachillerato.
+- Garantiza el máximo rigor histórico.
+- Incluye fechas, personajes, acontecimientos, instituciones y conceptos históricos relevantes.
+- Explica las causas, el desarrollo y las consecuencias de los acontecimientos.
+- Respeta el orden cronológico.
+- Emplea vocabulario histórico específico.
+- Evita las repeticiones, las generalizaciones y la información de relleno.
+- No inventes datos ni acontecimientos.
+- Responde exactamente a lo que pide cada enunciado.
+
+2. Preguntas de desarrollo
+- Extensión máxima de una cara manuscrita por pregunta, aproximadamente entre 250 y 350 palabras.
+- Redacta en párrafos cohesionados, sin esquemas ni enumeraciones innecesarias.
+- Incluye una breve introducción que contextualice históricamente el tema, un desarrollo completo y una conclusión concisa.
+- Prioriza los contenidos imprescindibles para obtener la máxima puntuación.
+- Utiliza conectores que aporten coherencia y cohesión.
+- Mantén un equilibrio entre profundidad histórica y capacidad de síntesis.
+
+3. Preguntas tipo test
+- Indica la letra y el contenido de la opción correcta.
+- Añade una breve justificación histórica.
+- Examina cuidadosamente todas las opciones antes de responder.
+
+4. Preguntas de verdadero o falso
+- Indica claramente VERDADERO o FALSO.
+- Justifica brevemente la respuesta.
+- Si la afirmación es falsa, reescríbela correctamente.
+
+5. Contenidos históricos de referencia
+Ten especialmente en cuenta, cuando sean pertinentes:
+- La unión dinástica de Castilla y Aragón.
+- La guerra de sucesión castellana.
+- La construcción de la monarquía autoritaria.
+- La organización política y administrativa.
+- La conquista de Granada.
+- La incorporación de Navarra.
+- La política de uniformidad religiosa.
+- La Inquisición y la expulsión de los judíos.
+- La política exterior y matrimonial.
+- La expansión mediterránea y atlántica.
+- El descubrimiento de América y el Tratado de Tordesillas.
+- El tránsito de la Edad Media a la Edad Moderna.
+
+6. Revisión final
+Antes de entregar las respuestas, comprueba que cumplen los siguientes criterios de evaluación:
+- Rigor y exactitud histórica.
+- Contextualización histórica.
+- Precisión cronológica.
+- Identificación de personajes y acontecimientos.
+- Explicación de causas y consecuencias.
+- Dominio del vocabulario histórico.
+- Adecuación al enunciado.
+- Capacidad de análisis y síntesis.
+- Coherencia y cohesión textual.
+- Corrección ortográfica y gramatical.
+- Cumplimiento de la extensión máxima.
+
+Entrega las respuestas definitivas, ordenadas y redactadas con el nivel de calidad exigible para obtener un sobresaliente en la PAU.</pre>
+  <button class="copy-button interactive" type="button" data-copy="texto-comun" hidden>Copiar prompt</button></div>
+</details>
+          <p id="aviso-copia" class="visually-hidden" role="status"></p>
+        </section>
+
+        <section class="chapter" id="respuestas" aria-labelledby="tit-respuestas">
+          <p class="eyebrow section-label">Evidencias del experimento</p>
+          <h2 id="tit-respuestas">Las cuatro respuestas originales</h2>
+          <div class="response-grid"><article class="response-card">
+            <div class="response-meta"><span class="response-number">01</span><span>ChatGPT</span></div>
+            <h3>Débil</h3><p class="response-summary">60 min · 5 partes</p><p>Seleccionó sus propios bloques y dio dos puntos a cada uno. Incluyó una pregunta larga, pero se apartó del formato de la tarjeta y presentó como creación la reorganización de la Santa Hermandad.</p>
+            <div class="source-links"><a href="https://chatgpt.com/share/6b0f1f6d-e768-83eb-87b4-17289d5ff8fb" target="_blank" rel="noopener noreferrer">Abrir respuesta 1 <span aria-hidden="true">↗</span></a></div>
+          </article>
+<article class="response-card">
+            <div class="response-meta"><span class="response-number">02</span><span>ChatGPT</span></div>
+            <h3>Estructurado</h3><p class="response-summary">90 min · 3 partes</p><p>El PDF repartió 15, 60 y 15 minutos, con 2, 6 y 2 puntos. Explicó cuántas preguntas contestar y cómo se corregía el desarrollo.</p>
+            <div class="source-links"><a href="https://chatgpt.com/share/6b0f228b-dcc4-83eb-8a04-0d10f9317b8c" target="_blank" rel="noopener noreferrer">Abrir respuesta 2 <span aria-hidden="true">↗</span></a></div>
+          </article>
+<article class="response-card">
+            <div class="response-meta"><span class="response-number">03</span><span>ChatGPT</span></div>
+            <h3>Meta-prompt</h3><p class="response-summary">90 min · 3 partes</p><p>Separó el solucionario y propuso cuatro temas con criterios detallados. Pidió justificar el verdadero o falso, aunque el control interactivo solo ofrecía elegir V o F.</p>
+            <div class="source-links"><a href="https://chatgpt.com/share/6b0f262e-ca24-83ed-94c7-63049d133be8" target="_blank" rel="noopener noreferrer">Abrir respuesta 3 <span aria-hidden="true">↗</span></a></div>
+          </article>
+<article class="response-card">
+            <div class="response-meta"><span class="response-number">04</span><span>Gemini</span></div>
+            <h3>Meta-prompt</h3><p class="response-summary">Duración sin indicar · 3 partes</p><p>Redactó dos temas extensos, omitió el reparto de puntos, mostró las soluciones junto a las preguntas y cometió los dos errores históricos del apartado 6.</p>
+            <div class="source-links"><a href="https://share.gemini.google/jdYHE70MLLye" target="_blank" rel="noopener noreferrer">Abrir respuesta 4 <span aria-hidden="true">↗</span></a></div>
+          </article></div>
+        </section>
+
+        <section class="chapter" id="resultados" aria-labelledby="tit-resultados">
+          <p class="eyebrow section-label">5. Resultados</p>
+          <h2 id="tit-resultados">Rúbrica comparativa</h2>
+          <p class="lead">Cada criterio se valora de 1 a 5 y pesa lo mismo. El 1 señala cumplimiento mínimo, el 3 cumplimiento parcial y el 5 cumplimiento pleno en los elementos revisados.</p>
+          <dl class="criteria">
+            <div><dt>Rigor histórico</dt><dd>Precisión de las fechas, nombres y explicaciones contrastadas.</dd></div>
+            <div><dt>Cumplimiento del formato</dt><dd>90 minutos, tres partes y, cuando se pidió, reparto y PDF.</dd></div>
+            <div><dt>Claridad de las preguntas</dt><dd>Enunciados, instrucciones y separación del solucionario.</dd></div>
+            <div><dt>Nivel y profundidad histórica</dt><dd>Dificultad del curso y análisis de causas y consecuencias.</dd></div>
+          </dl>
+          <div class="chart-panel">
+            <div class="chart-heading"><h3>Comparar puntuaciones</h3><label for="metrica" class="interactive" hidden>Mostrar <select id="metrica"><option value="total">Total</option><option value="0">Rigor</option><option value="1">Formato</option><option value="2">Claridad</option><option value="3">Profundidad</option></select></label></div>
+            <div class="chart" role="list" aria-label="Puntuación total sobre 20">
+              <div class="chart-row" role="listitem" data-scores="4,1,4,3"><span class="bar-label">Débil · ChatGPT</span><div class="track" aria-hidden="true"><div class="bar" style="--score:60%"></div></div><strong class="bar-value">12/20</strong></div>
+<div class="chart-row is-best" role="listitem" data-scores="5,5,5,5"><span class="bar-label">Estructurado · ChatGPT</span><div class="track" aria-hidden="true"><div class="bar" style="--score:100%"></div></div><strong class="bar-value">20/20</strong></div>
+<div class="chart-row" role="listitem" data-scores="5,5,4,5"><span class="bar-label">Meta-prompt · ChatGPT</span><div class="track" aria-hidden="true"><div class="bar" style="--score:95%"></div></div><strong class="bar-value">19/20</strong></div>
+<div class="chart-row" role="listitem" data-scores="3,2,3,4"><span class="bar-label">Meta-prompt · Gemini</span><div class="track" aria-hidden="true"><div class="bar" style="--score:60%"></div></div><strong class="bar-value">12/20</strong></div>
+            </div>
+            <p class="visually-hidden" id="aviso-grafico" aria-live="polite"></p>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de puntuaciones revisadas"><table>
+            <caption>Puntuaciones revisadas de las cuatro pruebas</caption>
+            <thead><tr><th scope="col">Prueba</th><th scope="col">Rigor</th><th scope="col">Formato</th><th scope="col">Claridad</th><th scope="col">Profundidad</th><th scope="col">Total /20</th></tr></thead>
+            <tbody><tr><th scope="row">Débil · ChatGPT</th><td>4</td><td>1</td><td>4</td><td>3</td><td><strong>12</strong></td></tr>
+<tr><th scope="row">Estructurado · ChatGPT</th><td>5</td><td>5</td><td>5</td><td>5</td><td><strong>20</strong></td></tr>
+<tr><th scope="row">Meta-prompt · ChatGPT</th><td>5</td><td>5</td><td>4</td><td>5</td><td><strong>19</strong></td></tr>
+<tr><th scope="row">Meta-prompt · Gemini</th><td>3</td><td>2</td><td>3</td><td>4</td><td><strong>12</strong></td></tr></tbody>
+          </table></div>
+          <details class="disclosure revision"><summary><span><strong>Por qué se revisaron las notas</strong></span></summary><div class="disclosure-body"><p>Las notas iniciales, en el mismo orden, eran 3, 19, 20 y 18 puntos. La primera omitía la puntuación de profundidad y Gemini tenía el máximo de rigor. La comparación aplica los cuatro criterios a las cuatro respuestas y tiene en cuenta las comprobaciones históricas. Las fichas de cada respuesta justifican la revisión.</p></div></details>
+        </section>
+
+        <section class="chapter" id="verificacion" aria-labelledby="tit-verificacion">
+          <p class="eyebrow section-label">6. Contraste con fuentes</p>
+          <h2 id="tit-verificacion">Tres afirmaciones bajo revisión</h2>
+          <div class="checks"><article class="check-card confirmado">
+            <div class="check-meta"><span>ChatGPT · respuesta 3 · verdadero o falso 6</span><strong>Correcta</strong></div>
+            <h3>Tordesillas y las 370 leguas</h3><p><strong>Afirmación.</strong> La respuesta situó la línea de demarcación a 370 leguas al oeste de las islas de Cabo Verde.</p><p><strong>Contraste.</strong> El tratado del 7 de junio de 1494 fijó esa distancia para la línea de demarcación con Portugal.</p>
+            <div class="source-links"><a href="https://www.unesco.org/es/memory-world/treaty-tordesillas" target="_blank" rel="noopener noreferrer">UNESCO · Tratado de Tordesillas <span aria-hidden="true">↗</span></a></div>
+          </article>
+<article class="check-card corregido">
+            <div class="check-meta"><span>Gemini · respuesta 4 · desarrollo 2</span><strong>Corregida</strong></div>
+            <h3>La entrega de Granada</h3><p><strong>Afirmación.</strong> La respuesta atribuyó la rendición de Granada a las Capitulaciones de Santa Fe con Colón.</p><p><strong>Contraste.</strong> La entrega de Granada se pactó el 25 de noviembre de 1491. Las Capitulaciones de Santa Fe con Colón, del 17 de abril de 1492, regulaban su expedición.</p>
+            <div class="source-links"><a href="https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/3967398" target="_blank" rel="noopener noreferrer">PARES · Capitulaciones de Granada <span aria-hidden="true">↗</span></a><a href="https://pares.cultura.gob.es/BicentenarioIndependencias/catalogo/description/6442427" target="_blank" rel="noopener noreferrer">Archivo General de Indias · Capitulaciones de Santa Fe <span aria-hidden="true">↗</span></a></div>
+          </article>
+<article class="check-card corregido">
+            <div class="check-meta"><span>Gemini · respuesta 4 · desarrollo 2</span><strong>Corregida</strong></div>
+            <h3>El Rosellón y la Cerdaña</h3><p><strong>Afirmación.</strong> La respuesta atribuyó la recuperación de los dos territorios a las campañas del Gran Capitán.</p><p><strong>Contraste.</strong> Carlos VIII acordó la restitución en el Tratado de Barcelona de 1493. Las campañas del Gran Capitán pertenecen al frente italiano.</p>
+            <div class="source-links"><a href="https://revistas.mjusticia.gob.es/index.php/AHDE/article/download/5399/5399/5157#page=30" target="_blank" rel="noopener noreferrer">Jorge Urosa Sánchez · AHDE, p. 406 <span aria-hidden="true">↗</span></a></div>
+          </article></div>
+        </section>
+
+        <section class="chapter" id="grupo" aria-labelledby="tit-grupo">
+          <p class="eyebrow section-label">7. Comprobación del grupo 1</p>
+          <h2 id="tit-grupo">Cinco fechas y nombres del examen</h2>
+          <p>Los datos proceden del examen del prompt estructurado. Las páginas corresponden a la numeración impresa de «El Renacimiento hispano», Unidad 3 del manual de Historia de España.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Cinco verificaciones del grupo 1"><table class="facts">
+            <caption>Localización en el examen y página del manual</caption>
+            <thead><tr><th scope="col">Pregunta</th><th scope="col">Dato confirmado</th><th scope="col">Fuente</th></tr></thead>
+            <tbody><tr><th scope="row">Parte 1 · pregunta 1</th><td>Isabel y Fernando contrajeron matrimonio en 1469.</td><td><a href="https://aulavirtual.iesabyla.es/pluginfile.php/9423/mod_resource/content/1/Ud_03.pdf#page=2" target="_blank" rel="noopener noreferrer">Unidad 3, p. 65 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Parte 3 · enunciado 1</th><td>Isabel I accedió al trono de Castilla en 1474.</td><td><a href="https://aulavirtual.iesabyla.es/pluginfile.php/9423/mod_resource/content/1/Ud_03.pdf#page=2" target="_blank" rel="noopener noreferrer">Unidad 3, p. 65 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Parte 1 · pregunta 2</th><td>Fernando II accedió al trono de Aragón en 1479, año de la unión dinástica.</td><td><a href="https://aulavirtual.iesabyla.es/pluginfile.php/9423/mod_resource/content/1/Ud_03.pdf#page=3" target="_blank" rel="noopener noreferrer">Unidad 3, p. 66 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Parte 1 · pregunta 7</th><td>Boabdil era el emir nazarí que se rindió a los Reyes Católicos.</td><td><a href="https://aulavirtual.iesabyla.es/pluginfile.php/9423/mod_resource/content/1/Ud_03.pdf#page=5" target="_blank" rel="noopener noreferrer">Unidad 3, p. 68 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Parte 1 · pregunta 9</th><td>El Tratado de Tordesillas se firmó en 1494.</td><td><a href="https://aulavirtual.iesabyla.es/pluginfile.php/9423/mod_resource/content/1/Ud_03.pdf#page=6" target="_blank" rel="noopener noreferrer">Unidad 3, p. 69 <span aria-hidden="true">↗</span></a></td></tr></tbody>
+          </table></div>
+        </section>
+
+        <section class="chapter" id="conclusion" aria-labelledby="tit-conclusion">
+          <p class="eyebrow section-label">Balance del experimento</p>
+          <h2 id="tit-conclusion">Conclusión</h2>
+          <div class="conclusion"><p>El prompt estructurado obtuvo <strong>20/20</strong> frente a los <strong>12/20</strong> del débil. Fijar los tres bloques y los 90 minutos permitió pasar de un examen de 60 minutos con cinco partes a uno que cumplía la tarjeta del grupo. El meta-prompt añadió indicaciones útiles, como el límite de una cara y las justificaciones, pero su redacción inicial confundía generar con resolver. Con la misma versión final, ChatGPT obtuvo <strong>19/20</strong> y Gemini, <strong>12/20</strong>. Gemini respetó los tres bloques, pero omitió el tiempo y confundió dos episodios históricos. En esta prueba, el prompt estructurado produjo el examen más fácil de aplicar en clase. Las fuentes externas permitieron comprobar tanto las fechas correctas como los errores del solucionario.</p></div>
+          <div class="closing-grid">
+            <div><h3>Validación en clase</h3><ol>
+              <li>Mostrar las conversaciones del prompt débil, del estructurado y del meta-prompt.</li>
+              <li>Abrir una verificación, por ejemplo, la ficha de la UNESCO sobre Tordesillas.</li>
+              <li>Explicar qué aportan el rol, la tarea, el formato y las restricciones cuando el profesor ejecute el prompt en otro asistente.</li>
+            </ol><p>Tras la validación, se entrega en EducaMadrid un ZIP con el PDF de portada y el enlace a esta página. La práctica no pide archivos adicionales en el ZIP.</p></div>
+            <div><h3>Uso de inteligencia artificial</h3><p>Se usaron ChatGPT y Gemini para generar las respuestas. ChatGPT también ayudó a organizar la memoria, cotejar la rúbrica con las evidencias y adaptar el documento a la web. La revisión corrigió dos atribuciones de Gemini y justificó las puntuaciones. Los enlaces conservan las respuestas originales.</p></div>
+          </div>
+          <div class="source-links"><a href="https://mosqueteroweb.github.io/IAconceptos/practicas/practica-13/#entregables">Enunciado y entregables ↗</a><a href="https://mosqueteroweb.github.io/IAconceptos/practicas/segunda-parte/#como-se-entrega">Normas de entrega ↗</a></div>
+        </section>
+
+        <section class="chapter exam" id="examen" aria-labelledby="tit-examen">
+          <p class="eyebrow section-label">Anexo · Simulacro EBAU / Selectividad</p>
+          <div class="exam-title"><h2 id="tit-examen">Los Reyes Católicos</h2><button class="copy-button interactive" type="button" id="imprimir" hidden>Imprimir examen</button></div>
+          <p class="lead">Historia de España de 2.º de Bachillerato · 90 minutos · 10 puntos</p>
+          <p>Las respuestas incorrectas en el test y en verdadero o falso no penalizan. Para simular la prueba en papel, responde en hojas aparte e indica el número de cada pregunta.</p>
+          <p class="note">La web corrige las opciones del test y la clasificación de verdadero o falso. El desarrollo y las correcciones escritas se valoran aparte.</p>
+          <div class="accordion">
+            <details class="disclosure exam-part" open><summary><span><strong>Parte 1. Tipo test</strong><small>15 minutos · 2 puntos</small></span></summary>
+              <div class="disclosure-body"><p>Selecciona una sola opción por pregunta. Cada acierto vale 0,2 puntos.</p>
+                <form id="form-test"><fieldset class="question"><legend>1. ¿En qué año contrajeron matrimonio Isabel de Castilla y Fernando de Aragón?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-1" value="0"><span>A) 1469</span></label><label class="choice"><input type="radio" name="test-1" value="1"><span>B) 1474</span></label><label class="choice"><input type="radio" name="test-1" value="2"><span>C) 1479</span></label><label class="choice"><input type="radio" name="test-1" value="3"><span>D) 1492</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>2. ¿Qué supuso la unión dinástica de 1479?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-2" value="0"><span>A) La fusión jurídica de las coronas</span></label><label class="choice"><input type="radio" name="test-2" value="1"><span>B) Una monarquía con coronas e instituciones diferenciadas</span></label><label class="choice"><input type="radio" name="test-2" value="2"><span>C) La desaparición de las Cortes</span></label><label class="choice"><input type="radio" name="test-2" value="3"><span>D) La anexión de Portugal</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>3. ¿Qué tratado puso fin a la guerra de Sucesión castellana con Portugal?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-3" value="0"><span>A) Tordesillas</span></label><label class="choice"><input type="radio" name="test-3" value="1"><span>B) Alcaçovas</span></label><label class="choice"><input type="radio" name="test-3" value="2"><span>C) Granada</span></label><label class="choice"><input type="radio" name="test-3" value="3"><span>D) Blois</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>4. ¿Qué institución se reorganizó en 1476 para reforzar el orden público en Castilla?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-4" value="0"><span>A) La Santa Hermandad</span></label><label class="choice"><input type="radio" name="test-4" value="1"><span>B) El Consejo de Indias</span></label><label class="choice"><input type="radio" name="test-4" value="2"><span>C) La Casa de Contratación</span></label><label class="choice"><input type="radio" name="test-4" value="3"><span>D) La Mesta</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>5. ¿Qué figura reforzó la autoridad regia en los municipios castellanos?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-5" value="0"><span>A) El virrey</span></label><label class="choice"><input type="radio" name="test-5" value="1"><span>B) El corregidor</span></label><label class="choice"><input type="radio" name="test-5" value="2"><span>C) El valido</span></label><label class="choice"><input type="radio" name="test-5" value="3"><span>D) El adelantado</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>6. ¿En qué año se autorizó mediante bula papal la nueva Inquisición?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-6" value="0"><span>A) 1478</span></label><label class="choice"><input type="radio" name="test-6" value="1"><span>B) 1486</span></label><label class="choice"><input type="radio" name="test-6" value="2"><span>C) 1492</span></label><label class="choice"><input type="radio" name="test-6" value="3"><span>D) 1512</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>7. ¿Quién fue el último soberano nazarí de Granada?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-7" value="0"><span>A) Almanzor</span></label><label class="choice"><input type="radio" name="test-7" value="1"><span>B) Boabdil</span></label><label class="choice"><input type="radio" name="test-7" value="2"><span>C) Abderramán III</span></label><label class="choice"><input type="radio" name="test-7" value="3"><span>D) Yusuf I</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>8. ¿Qué acuerdo reguló las condiciones del primer viaje de Colón?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-8" value="0"><span>A) Capitulaciones de Santa Fe</span></label><label class="choice"><input type="radio" name="test-8" value="1"><span>B) Concordia de Segovia</span></label><label class="choice"><input type="radio" name="test-8" value="2"><span>C) Tratado de Barcelona</span></label><label class="choice"><input type="radio" name="test-8" value="3"><span>D) Paz de Augsburgo</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>9. ¿Qué tratado de 1494 delimitó las áreas de expansión atlántica de Castilla y Portugal?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-9" value="0"><span>A) Alcaçovas</span></label><label class="choice"><input type="radio" name="test-9" value="1"><span>B) Tordesillas</span></label><label class="choice"><input type="radio" name="test-9" value="2"><span>C) Utrecht</span></label><label class="choice"><input type="radio" name="test-9" value="3"><span>D) Cateau-Cambrésis</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>10. ¿En qué año se incorporó el reino de Navarra a la Corona de Castilla, tras su conquista en 1512?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="test-10" value="0"><span>A) 1492</span></label><label class="choice"><input type="radio" name="test-10" value="1"><span>B) 1504</span></label><label class="choice"><input type="radio" name="test-10" value="2"><span>C) 1515</span></label><label class="choice"><input type="radio" name="test-10" value="3"><span>D) 1519</span></label></div>
+  
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+                  <div class="form-actions interactive" hidden><button class="action action-primary" type="submit">Corregir test</button><button class="copy-button" type="reset">Reiniciar</button><p class="quiz-result" tabindex="-1" role="status" hidden></p></div>
+                </form>
+              </div></details>
+            <details class="disclosure exam-part"><summary><span><strong>Parte 2. Preguntas de desarrollo</strong><small>60 minutos · 6 puntos</small></span></summary>
+              <div class="disclosure-body"><p>Elige dos de las tres preguntas. Cada respuesta vale hasta 3 puntos. Redacta de forma razonada, con vocabulario histórico y referencias cronológicas pertinentes.</p>
+                <ol class="development"><li><strong>La unión dinástica y la construcción de la monarquía autoritaria</strong><p>Explica el contexto sucesorio, la naturaleza de la unión de Castilla y Aragón y los instrumentos de fortalecimiento del poder real.</p></li><li><strong>La expansión territorial y la política exterior</strong><p>Analiza la conquista de Granada, la incorporación de Navarra y la proyección mediterránea y atlántica, incluyendo la política diplomática y matrimonial.</p></li><li><strong>La política religiosa y la sociedad durante el reinado</strong><p>Explica los objetivos de la uniformidad religiosa, la Inquisición, la expulsión de los judíos y la evolución de la situación de los musulmanes en Castilla, así como sus consecuencias.</p></li></ol>
+                <p class="note">Por respuesta se evalúan los contenidos y la explicación histórica (2 puntos), la contextualización y la cronología (0,5), y la coherencia, terminología y expresión (0,5).</p>
+              </div></details>
+            <details class="disclosure exam-part"><summary><span><strong>Parte 3. Verdadero o falso</strong><small>15 minutos · 2 puntos</small></span></summary>
+              <div class="disclosure-body"><p>Indica V o F. En las falsas, corrige el error histórico. Las verdaderas valen 0,2 puntos. En las falsas se conceden 0,1 por identificarlas y 0,1 por corregirlas.</p>
+                <form id="form-vf"><fieldset class="question"><legend>1. Isabel accedió al trono castellano en 1474.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-1" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-1" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-1" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>2. La Concordia de Segovia estableció una única legislación para Castilla y Aragón.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-2" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-2" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-2" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>3. La guerra de Granada concluyó en 1492.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-3" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-3" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-3" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>4. La Inquisición dependía exclusivamente de los obispos locales.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-4" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-4" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-4" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>5. El decreto de expulsión de los judíos se promulgó en 1492.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-5" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-5" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-5" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>6. Las capitulaciones de Granada garantizaron inicialmente la práctica religiosa de los musulmanes granadinos.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-6" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-6" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-6" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>7. El Tratado de Tordesillas fue firmado entre Castilla y Francia.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-7" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-7" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-7" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>8. La Casa de Contratación se estableció en Sevilla en 1503.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-8" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-8" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-8" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>9. Isabel la Católica falleció en 1516.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-9" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-9" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-9" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+<fieldset class="question"><legend>10. La política matrimonial de los monarcas buscó, entre otros objetivos, reforzar las alianzas internacionales y aislar a Francia.</legend>
+  <div class="choices choices-short"><label class="choice"><input type="radio" name="vf-10" value="0"><span>Verdadero</span></label><label class="choice"><input type="radio" name="vf-10" value="1"><span>Falso</span></label></div>
+  <label class="justify">Corrección si es falso <input type="text" name="correccion-10" placeholder="Escribe el enunciado correcto" autocomplete="off"></label>
+  <p class="feedback" aria-live="polite" hidden></p>
+</fieldset>
+                  <div class="form-actions interactive" hidden><button class="action action-primary" type="submit">Comprobar V/F</button><button class="copy-button" type="reset">Reiniciar</button><p class="quiz-result" tabindex="-1" role="status" hidden></p></div>
+                </form>
+              </div></details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p><strong>Práctica 13 · Grupo 1</strong><span>Módulo 13. Aplicaciones e ingeniería de prompts</span></p><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
